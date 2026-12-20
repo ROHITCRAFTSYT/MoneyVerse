@@ -1,12 +1,4 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/drive/1A_lo1msZAA5Jby1rL5OOFsRIG_4IjXoE
+# MoneyVerse
 
 ## About
 
@@ -26,13 +18,25 @@ From **Profile → Settings** you can:
 Because data is per-browser, exporting a backup is the way to move your data to
 another device or keep it safe before clearing site data.
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+Requires Node.js 20+.
 
+```bash
+npm install
+echo "GEMINI_API_KEY=your-key" > .env.local   # optional; AI features show offline tips without it
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Test and build
+
+```bash
+npm test         # vitest: storage recovery, export/backup round-trips
+npm run build    # static site in dist/ (deploy to Vercel, Netlify or GitHub Pages)
+```
+
+CI runs both on every push and pull request.
+
+## Before a public deploy
+
+Vite inlines `GEMINI_API_KEY` into the client bundle at build time, so anyone can read it from the deployed JavaScript. Leave the key unset for a public build, or move the Gemini calls behind a small server endpoint.
